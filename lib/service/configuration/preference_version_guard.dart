@@ -43,6 +43,7 @@ class PreferenceVersionGuard {
     UpNextToWatchPropertiesKeys.filters,
     UpNextToWatchPropertiesKeys.nextEpisodeBasedOnLastActivity,
     UpNextToWatchPropertiesKeys.countryBannerDismissed,
+    UpNextToWatchPropertiesKeys.endOfMaintenanceBannerTappedAtMs,
     ShowProgressPropertiesKeys.filters,
     WatchHistoryPropertiesKeys.filters,
     WatchlistPropertiesKeys.filters,

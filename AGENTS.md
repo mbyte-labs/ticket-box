@@ -416,6 +416,12 @@ whose bloc loads preferences, binds the resume handler, starts the catalogue ref
 kicks the artwork drain and lands on the user's default
 landing page (a drawer destination) or Up Next.
 
+Ticket Box is no longer maintained; Sofalog (`ro.sofalog` on Google Play) continues it. `EndOfMaintenanceBanner`
+(`lib/ui/pages/up_next_to_watch/common/end_of_maintenance_banner/`), the first banner on Up Next, and a tile on the About
+page both open `/sofalog` (`SofalogPage`), which explains the move: back up in Settings here, import the file in Sofalog.
+Tapping the banner also hides it for a week (`EndOfMaintenanceBannerBloc`, the tap time in
+`UpNextToWatchPropertiesKeys.endOfMaintenanceBannerTappedAtMs`); it then returns, and it has no permanent dismiss.
+
 ---
 
 ## Adaptive UI

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:simple_icons/simple_icons.dart';
@@ -9,6 +10,7 @@ import 'package:ticketbox/service/screen_size_util.dart';
 import 'package:ticketbox/ui/adaptive_layout_builder.dart';
 import 'package:ticketbox/ui/common/link_opener.dart';
 import 'package:ticketbox/ui/pages/details/common/details_section.dart';
+import 'package:ticketbox/ui/routes.dart';
 import 'package:ticketbox/ui/theme/assets_path.dart';
 import 'package:ticketbox/ui/theme/theme_colors.dart';
 
@@ -51,6 +53,19 @@ class _AboutMobilePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const _Hero(),
+              DetailsSection(
+                title: 'No longer maintained',
+                child: DetailsCard(
+                  padding: EdgeInsets.zero,
+                  child: ListTile(
+                    leading: const Icon(Icons.campaign_outlined, color: ThemeColors.warning),
+                    title: const Text('Ticket Box continues as Sofalog'),
+                    subtitle: Text('See how to move your data', style: TextStyle(color: colorScheme.onSurfaceVariant)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => unawaited(context.pushNamed(Routes.sofalog)),
+                  ),
+                ),
+              ),
               const DetailsSection(
                 title: 'The story',
                 child: DetailsCard(

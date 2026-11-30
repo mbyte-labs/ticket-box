@@ -11,6 +11,8 @@ import 'package:ticketbox/ui/common/poster/poster_grid_sliver.dart';
 import 'package:ticketbox/ui/common/poster/poster_tap_navigation.dart';
 import 'package:ticketbox/ui/common/sliver_bottom_inset.dart';
 import 'package:ticketbox/ui/navigation_drawer/navigation_drawer_widget.dart';
+import 'package:ticketbox/ui/pages/up_next_to_watch/common/end_of_maintenance_banner/end_of_maintenance_banner.dart';
+import 'package:ticketbox/ui/pages/up_next_to_watch/common/end_of_maintenance_banner/end_of_maintenance_banner_bloc.dart';
 import 'package:ticketbox/ui/pages/up_next_to_watch/common/filter_container.dart';
 import 'package:ticketbox/ui/pages/up_next_to_watch/common/no_next_episode_container.dart';
 import 'package:ticketbox/ui/pages/up_next_to_watch/common/set_country_banner/set_country_banner.dart';
@@ -33,6 +35,7 @@ class _UpNextToWatchMobilePage extends State<UpNextToWatchMobilePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<UpNextToWatchBloc>().init();
       unawaited(context.read<SetCountryBannerBloc>().refresh());
+      unawaited(context.read<EndOfMaintenanceBannerBloc>().refresh());
     });
   }
 
@@ -49,6 +52,7 @@ class _UpNextToWatchMobilePage extends State<UpNextToWatchMobilePage> {
             //actions: [ShowsPagePageActions(_id)],
             bottom: PreferredSize(preferredSize: Size(double.infinity, 1.0), child: AppBarLoadingIndicatorWidget()),
           ),
+          SliverToBoxAdapter(child: EndOfMaintenanceBanner()),
           SliverToBoxAdapter(child: SetCountryBanner()),
           SliverToBoxAdapter(child: CheckInBanner()),
           SliverToBoxAdapter(child: DashboardPageFilterContainer()),

@@ -19,6 +19,7 @@ import 'package:ticketbox/ui/pages/lists/lists_page.dart';
 import 'package:ticketbox/ui/pages/search/search_page.dart';
 import 'package:ticketbox/ui/pages/settings/settings_page.dart';
 import 'package:ticketbox/ui/pages/show_progress/show_progress_page.dart';
+import 'package:ticketbox/ui/pages/sofalog/sofalog_page.dart';
 import 'package:ticketbox/ui/pages/stats/stats_page.dart';
 import 'package:ticketbox/ui/pages/up_next_to_watch/up_next_to_watch_page.dart';
 import 'package:ticketbox/ui/pages/watch_history/watch_history_page.dart';
@@ -46,6 +47,7 @@ class Routes {
   static const diagnostics = 'Diagnostics';
   static const about = 'About';
   static const donate = 'Buy Me A Coffee';
+  static const sofalog = 'Sofalog';
 
   static const String defaultPageNamed = appInit;
   static const String _defaultLandingPagePath = '/app-init';
@@ -85,6 +87,8 @@ class Routes {
       GoRoute(name: about, path: '/about', builder: (context, state) => const AboutPage()),
 
       GoRoute(name: donate, path: '/donate', builder: (context, state) => const DonatePage()),
+
+      GoRoute(name: sofalog, path: '/sofalog', builder: (context, state) => const SofalogPage()),
       GoRoute(
         name: movieDetails,
         path: '/movie/:tmdbId',

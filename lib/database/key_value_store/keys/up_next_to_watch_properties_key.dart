@@ -16,6 +16,10 @@ class UpNextToWatchPropertiesKeys {
   /// True once the user dismissed the "set your country" banner. Absent = never dismissed.
   static const countryBannerDismissed = 'option_up_next_to_watch_country_banner_dismissed';
 
+  /// Epoch milliseconds of the last tap on the "no longer maintained" notice, which hides it for a
+  /// week. Absent = never tapped.
+  static const endOfMaintenanceBannerTappedAtMs = 'option_up_next_to_watch_end_of_maintenance_banner_tapped_at_ms';
+
   /// If this is set to true, then the next episode will be calculated based on
   /// the last watched episode.
   /// Ex: When suggesting next episode, if you have watched 4 and 5 then watched

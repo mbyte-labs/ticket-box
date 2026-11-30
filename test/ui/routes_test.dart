@@ -23,6 +23,10 @@ void main() {
     expect(config.namedLocation(Routes.favorites), '/lists/favorites');
   });
 
+  test('the Sofalog page resolves', () {
+    expect(config.namedLocation(Routes.sofalog), '/sofalog');
+  });
+
   test('no sign-in or sync routes remain', () {
     final names = <String>{};
     void collect(List<dynamic> routes) {
